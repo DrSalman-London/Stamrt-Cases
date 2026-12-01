@@ -1,18 +1,15 @@
 # SmartCase pilot on Netlify: static learner application plus one serverless
 # function for the API, LTI 1.3 endpoints and the demonstration LMS.
 [build]
-  command = "pnpm install --frozen-lockfile && pnpm --filter @smartcase/web build && rm -rf public && mkdir -p public && cp -r apps/web/dist public/app"
+  command = "bash scripts/netlify-build.sh"
   publish = "public"
 
 [build.environment]
   NODE_VERSION = "22"
-  DATABASE_SSL = "1"
-  DB_POOL_MAX = "1"
-  NODE_ENV = "production"
 
 [functions]
-  directory = "netlify/functions"
-  node_bundler = "esbuild"
+  # Bundled by scripts/netlify-build.sh from netlify/functions/api.mts.
+  directory = "netlify/built"
   included_files = ["content/cases/**", "apps/api/migrations/**"]
   external_node_modules = ["pg-native"]
 
