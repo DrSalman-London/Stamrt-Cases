@@ -1,0 +1,151 @@
+schema_version: "1.0"
+case_id: ESC-FIN-NGA-02
+case_version: 1
+format: decision_sprint
+
+metadata:
+  title: "Deploying AI fraud triage on Lagos instant payment rails"
+  geography: Nigeria, with expansion to Ghana and Kenya
+  module: Financial Risk Management or Digital Innovation
+  level: MBA or MSc
+  duration_minutes: 12
+  learning_outcomes:
+    - Weigh speed of deployment against trust, cost and regulatory accountability in AI risk systems.
+    - Recognise false positive friction as a strategic cost for financial inclusion.
+    - Explain why model transfer across markets requires local validation.
+  theory_lenses:
+    - Dynamic capabilities
+    - Stakeholder theory
+
+publication:
+  editorial_status: verified
+  review_date: "2026-12-01"
+  rights_statement: "Case text (c) SmartCase. Licensed to subscribing institutions under the SmartCase Master Licence Agreement. Third party sources are cited with their own licence terms."
+  doi: null
+
+evidence:
+  - claim_id: E1
+    statement: "Mobile money account ownership in Nigeria was 32.8 per cent of adults aged 15 and over in 2024. This is account ownership, not transaction frequency or firm level fraud prevalence."
+    label: published_observation
+    source: "World Bank (2025), The Little Data Book on Financial Inclusion, Global Findex 2025"
+    locator: "Nigeria entry, mobile money account (% age 15+)"
+    reference_period: "2024 survey"
+    licence: CC BY 4.0 (World Bank terms, subject to stated exceptions)
+  - claim_id: E2
+    statement: "Budget headroom, velocity and trust are teaching indices. Option effects are author defined and are not estimated treatment effects."
+    label: simulation_output
+
+assumptions:
+  - id: A1
+    statement: "The payment switch is a fictional teaching firm facing assumed fraud losses of NGN 42 million per month."
+  - id: A2
+    statement: "One budget unit equals NGN 10 million of an illustrative programme budget; initial headroom is 14 units."
+  - id: A3
+    statement: "Budget increases represent assumed released programme resources, not proven cash savings."
+
+payload:
+  intro:
+    - "You lead the fraud programme at a fictional instant payment switch in Lagos, which is losing an assumed NGN 42 million a month to synthetic identity fraud."
+    - "Over nine months you will take five decisions. Each one moves three indices: budget headroom, delivery velocity and stakeholder trust. If any index reaches zero, the board intervenes and the sprint ends."
+    - "Global Findex 2025 reports that 32.8 per cent of Nigerian adults held a mobile money account in 2024. That figure describes account ownership; it says nothing about fraud rates at your firm."
+  metric_labels:
+    budget: "Budget headroom (units)"
+    velocity: "Delivery velocity"
+    trust: "Stakeholder trust"
+  metric_notes: "One budget unit is NGN 10 million of an illustrative programme budget. Velocity and trust are capped indices from 0 to 100, not probabilities."
+  initial:
+    budget: 14
+    velocity: 60
+    trust: 70
+  stages:
+    - id: S1
+      title: "Month 1: choose the detection approach"
+      narrative: "The board wants a fraud detection capability live within the quarter. Three approaches are on the table, each with different costs, speed and accountability."
+      options:
+        - id: 1A
+          label: "License a USD priced external fraud service, with a vendor and foreign exchange review"
+          effects: { budget: -3.5, velocity: 20, trust: 5 }
+        - id: 1B
+          label: "Build a locally hosted, calibrated specialist model"
+          effects: { budget: -1.5, velocity: 10, trust: 15 }
+        - id: 1C
+          label: "Deploy an untested general purpose LLM wrapper"
+          effects: { budget: -0.5, velocity: 25, trust: -25 }
+    - id: S2
+      title: "Month 3: calibrate false positives"
+      narrative: "Traders in informal markets report that legitimate small transfers are being held during peak trading hours. Some are moving to a rival switch."
+      options:
+        - id: 2A
+          label: "Increase blocking sensitivity; more legitimate transactions may be stopped"
+          effects: { budget: 1.5, velocity: -15, trust: -20 }
+        - id: 2B
+          label: "Introduce risk tiered review with an approved confirmation channel and an accessible fallback"
+          effects: { budget: -1, velocity: 5, trust: 15 }
+        - id: 2C
+          label: "Route every flagged transaction to manual review"
+          effects: { budget: -2.5, velocity: -25, trust: 5 }
+    - id: S3
+      title: "Month 5: supervisory review"
+      narrative: "Examiners ask how declined transactions are reviewed and explained to customers, and what records you keep of human overrides."
+      options:
+        - id: 3A
+          label: "Provide model documentation, appropriate explanations, testing and override records"
+          effects: { budget: -0.5, velocity: 0, trust: 20 }
+        - id: 3B
+          label: "Refuse meaningful review on proprietary information grounds"
+          effects: { budget: 0, velocity: 0, trust: -35 }
+    - id: S4
+      title: "Month 7: the fraud operations team"
+      narrative: "Analysts fear that automation will remove their roles, and the volume of exceptions still needing human judgment is uncertain."
+      options:
+        - id: 4A
+          label: "Retrain analysts and redesign exception handling work"
+          effects: { budget: -1, velocity: 15, trust: 10 }
+        - id: 4B
+          label: "Cut operations staffing before establishing the residual workload"
+          effects: { budget: 2, velocity: -20, trust: -15 }
+    - id: S5
+      title: "Month 9: regional expansion"
+      narrative: "The board asks whether to replicate the system for partners in Accra and Nairobi, where transaction patterns and local requirements differ."
+      options:
+        - id: 5A
+          label: "Validate each new market's transaction patterns and local requirements first"
+          effects: { budget: -1.5, velocity: 10, trust: 15 }
+        - id: 5B
+          label: "Reuse the Lagos configuration without local validation"
+          effects: { budget: -0.5, velocity: -15, trust: -25 }
+  justification_max_chars: 800
+
+assessment:
+  scoring_version: "spr-1.0"
+  cap: { velocity: 100, trust: 100 }
+  failure_priority: [trust, velocity, budget]
+  endings:
+    resilient: { min_budget: 5, min_velocity: 80, min_trust: 80 }
+    fragile_below: 50
+  ending_labels:
+    resilient: "Resilient regional scaler"
+    viable: "Viable with compromises"
+    fragile: "Fragile deployment"
+    trust_intervention: "Board intervention: trust collapsed"
+    velocity_intervention: "Board intervention: delivery stalled"
+    budget_intervention: "Board intervention: budget exhausted"
+  ending_points:
+    resilient: 60
+    viable: 45
+    fragile: 30
+    trust_intervention: 15
+    velocity_intervention: 15
+    budget_intervention: 15
+  auto_max: 60
+  manual_max: 40
+  feedback_release: on_submit
+
+faculty_notes:
+  - "Ending points (60, 45, 30, 15) are a SmartCase teaching convention, not part of the verified review. The written justification (40 points) is marked by the lecturer and should carry the weight of the assessment."
+  - "Do not assert that the central bank mandates SHAP specifically; explanatory methods must fit the model and supervisory context."
+  - "USSD and SMS confirmation channels do not themselves provide biometric authentication."
+  - "Path 1B, 2B, 3A, 4A, 5A ends with 8.5 budget units, velocity 100 and trust 100."
+
+access_policy:
+  licence_required: true

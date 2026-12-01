@@ -1,0 +1,21 @@
+{
+  "name": "smartcase",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "db:migrate": "pnpm --filter @smartcase/api migrate",
+    "db:seed": "pnpm --filter @smartcase/api seed",
+    "dev": "pnpm --filter @smartcase/web build && DEMO_LMS=1 pnpm --filter @smartcase/api dev"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  }
+}

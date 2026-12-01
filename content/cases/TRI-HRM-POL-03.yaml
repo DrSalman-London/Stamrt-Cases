@@ -1,0 +1,150 @@
+schema_version: "1.0"
+case_id: TRI-HRM-POL-03
+case_version: 1
+format: evidence_triage
+
+metadata:
+  title: "Reskilling 800 analysts in a Warsaw shared services centre"
+  geography: Poland, with comparative evidence from France
+  module: Strategic HRM and Organisational Behaviour
+  level: MSc or MBA
+  duration_minutes: 15
+  learning_outcomes:
+    - Distinguish decision relevant evidence from noise and from regulatory or contractual traps.
+    - Judge the transferability of evidence across labour markets and institutional regimes.
+    - Justify a workforce transformation budget with explicit assumptions.
+  theory_lenses:
+    - Resource based view and human capital
+    - Institutional theory (labour market regulation)
+
+publication:
+  editorial_status: verified
+  review_date: "2026-12-01"
+  rights_statement: "Case text (c) SmartCase. Licensed to subscribing institutions under the SmartCase Master Licence Agreement. Third party sources are cited with their own licence terms."
+  doi: null
+
+evidence:
+  - claim_id: E1
+    statement: "ILO identifies clerical work as particularly exposed to generative AI."
+    label: published_observation
+    source: "Gmyrek and colleagues, ILO Working Paper 140 (2025)"
+    url: "https://doi.org/10.54394/HETP0387"
+    licence: CC BY 4.0
+  - claim_id: E2
+    statement: "In France, March 2026 permanent hires among 21 to 29 year olds were about 28 per cent below November 2022 in the most exposed occupational quintile, versus about 8 per cent in the least exposed."
+    label: published_observation
+    source: "Palladino and colleagues, Banque de France (8 October 2026)"
+    locator: "Recruitment comparison and interpretation"
+    licence: "Quoted for teaching with attribution"
+  - claim_id: E3
+    statement: "For an employer of 800, at least 30 qualifying redundancies within 30 days reaches the collective redundancy threshold."
+    label: published_observation
+    source: "Polish Act on collective redundancies, Articles 1 to 3; Ministry of Family, Labour and Social Policy guidance"
+  - claim_id: E4
+    statement: "OECD's 2025 capability framework describes nine domains with five level scales; assessed capabilities then ranged across levels 2 to 3."
+    label: published_observation
+    source: "OECD (2025), Introducing the OECD AI Capability Indicators"
+    url: "https://doi.org/10.1787/be745f04-en"
+  - claim_id: E5
+    statement: "Illustrative allocation of 25, 65 and 10 per cent equals EUR 600,000, EUR 1,560,000 and EUR 240,000."
+    label: derived_calculation
+    formula: "2400000 * [0.25, 0.65, 0.10]"
+
+assumptions:
+  - id: A1
+    statement: "VistulaFin is a fictional employer with 800 analysts and a EUR 2.4 million annual transformation budget."
+  - id: A2
+    statement: "Cards 04, 05, 06, 07 and 10 contain scenario assumptions written for teaching, not published statistics."
+
+payload:
+  dilemma:
+    - "VistulaFin, a fictional shared services centre in Warsaw, employs 800 financial reporting analysts serving European banking clients. Management must allocate a EUR 2.4 million annual transformation budget."
+    - "Sort the ten evidence cards into three trays. Then divide the budget across the three options and justify your allocation, stating the assumptions it relies on."
+  trays:
+    - id: signal
+      label: Core strategic signal
+      description: Evidence that should shape the decision.
+    - id: noise
+      label: Distracting noise
+      description: True or plausible, but not decision relevant here.
+    - id: trap
+      label: Regulatory or operational trap
+      description: A constraint that a careless plan would breach.
+  cards:
+    - id: "01"
+      title: Occupational exposure
+      body: "ILO research identifies clerical work as particularly exposed to generative AI. The occupational evidence does not directly establish this firm's job losses."
+      source: "ILO Working Paper 140 (2025), CC BY 4.0"
+    - id: "02"
+      title: Junior hiring in France
+      body: "In France, March 2026 permanent hires among 21 to 29 year olds were about 28 per cent below November 2022 in the most exposed occupational quintile, versus about 8 per cent in the least exposed. This is comparative context, not Polish causal evidence."
+      source: "Banque de France (2026)"
+    - id: "03"
+      title: EU AI Act and employment uses
+      body: "Certain employment related AI uses fall within the EU high risk framework. Applicability and commencement must be checked against the case date; not all obligations are already in force."
+      source: "European Commission AI Act guidance"
+    - id: "04"
+      title: Consumer AI downloads
+      body: "Assume consumer entertainment AI app downloads rose 140 per cent in a separate consumer market. This does not measure enterprise reporting capability."
+      source: "Scenario assumption"
+    - id: "05"
+      title: Analyst costs and client fees
+      body: "Assume VistulaFin's bilingual analyst cost rose 11 per cent while client fees stayed unchanged, creating a margin question."
+      source: "Scenario assumption"
+    - id: "06"
+      title: Client subprocessor approvals
+      body: "Assume seven of ten sampled client contracts require prior approval before any new subprocessor handles client data. DORA's contractual governance requirements give context; the proportion is a scenario figure."
+      source: "Scenario assumption; DORA Article 30 for context"
+    - id: "07"
+      title: Overseas layoffs headline
+      body: "A fictional overseas social media employer announces a 15 per cent staff cut. A different sector's announcement is weak evidence for Warsaw staffing decisions."
+      source: "Scenario assumption"
+    - id: "08"
+      title: AI capability levels
+      body: "OECD's 2025 capability framework describes nine domains; assessed capabilities then ranged across levels 2 to 3. It is not a guarantee of autonomous financial judgment."
+      source: "OECD (2025), DOI 10.1787/be745f04-en"
+    - id: "09"
+      title: Collective redundancy threshold
+      body: "For an employer of 800, at least 30 qualifying redundancies within 30 days reaches the collective redundancy threshold. Consultation and other statutory requirements apply."
+      source: "Polish Act on collective redundancies, Articles 1 to 3"
+    - id: "10"
+      title: GPU rental prices
+      body: "Assume an unrelated US GPU rental price falls 8 per cent. VistulaFin buys a contracted EU hosted service and has no demonstrated pass through of this change."
+      source: "Scenario assumption"
+  options:
+    - id: A
+      label: Targeted automation and evidence based workforce transition
+    - id: B
+      label: Task redesign and reskilling
+    - id: C
+      label: Continuity and legacy buffer
+  budget_total: 2400000
+  budget_currency: EUR
+  timer_minutes: 15
+  justification_max_chars: 1200
+
+assessment:
+  scoring_version: "tri-1.0"
+  key:
+    "01": signal
+    "02": signal
+    "03": trap
+    "04": noise
+    "05": signal
+    "06": trap
+    "07": noise
+    "08": signal
+    "09": trap
+    "10": noise
+  points_per_card: 4
+  benchmark_allocation: { A: 25, B: 65, C: 10 }
+  manual_max: 60
+  feedback_release: after_marking
+
+faculty_notes:
+  - "Award 40 points for classification (automatic), 40 for evidence use and institutional reasoning, and 20 for a coherent budget and contingency plan. Enter the last two together as the lecturer mark out of 60."
+  - "The 25, 65, 10 allocation is a discussion benchmark, not an empirically optimal portfolio. Accept alternative allocations supported by explicit assumptions and credible implementation reasoning."
+  - "Card 02 is a signal with a transferability limitation: reward students who name the limitation."
+
+access_policy:
+  licence_required: true

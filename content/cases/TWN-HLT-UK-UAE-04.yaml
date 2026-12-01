@@ -1,0 +1,120 @@
+schema_version: "1.0"
+case_id: TWN-HLT-UK-UAE-04
+case_version: 1
+format: twin_region
+
+metadata:
+  title: "Designing accountable AI supported patient intake: Birmingham and Dubai"
+  geography: United Kingdom and United Arab Emirates
+  module: International Business or Healthcare Innovation
+  level: BSc Year 3 or MBA
+  duration_minutes: 15
+  learning_outcomes:
+    - Distinguish administrative booking from clinical assessment and define intended purpose before discussing regulation.
+    - Compare regulative, normative and cultural cognitive institutions across two health systems.
+    - Build a transparent unit economics model from hypothetical inputs and test its sensitivity.
+  theory_lenses:
+    - Institutional theory (Scott's three pillars)
+    - Varieties of capitalism, applied cautiously to a Gulf healthcare setting
+
+publication:
+  editorial_status: verified
+  review_date: "2026-12-01"
+  rights_statement: "Case text (c) SmartCase. Licensed to subscribing institutions under the SmartCase Master Licence Agreement. Third party sources are cited with their own licence terms."
+  doi: null
+
+evidence:
+  - claim_id: E1
+    statement: "MHRA classification of software as a medical device depends on its intended purpose; DTAC supports NHS procurement assessment; DCB0129 and DCB0160 address clinical risk management."
+    label: published_observation
+    source: "MHRA and NHS England guidance"
+  - claim_id: E2
+    statement: "Dubai providers must assess applicable UAE health information requirements, DHA policy and the provider's jurisdiction; DIFC rules are not automatically the default for every Dubai hospital."
+    label: published_observation
+    source: "DHA Artificial Intelligence Policy; UAE health policies and laws"
+  - claim_id: E3
+    statement: "Monthly cost = platform fee + human review volume x minutes per review x loaded hourly rate / 60 + assurance overhead."
+    label: derived_calculation
+    formula: "fee + volume * minutes * rate / 60 + assurance"
+
+assumptions:
+  - id: A1
+    statement: "Both firms are fictional: four NHS outpatient clinics in Birmingham and four private hospitals in Dubai."
+  - id: A2
+    statement: "Birmingham is funded by a fixed annual contract for this scenario only; Dubai has an assumed insurer and cash pay mix."
+
+payload:
+  intro:
+    - "Two fictional providers want to deploy the same multilingual AI assistant for patient intake. Read the institutional profiles row by row, then predict how each strategy would fare in each region."
+    - "For each strategy and region, choose the outcome badge you expect. Then write a comparative analysis that explains how governance, funding and language change implementation, and use the cost formula with your own stated inputs."
+  regions:
+    - id: bham
+      label: Birmingham, United Kingdom
+    - id: dxb
+      label: Dubai, United Arab Emirates
+  rows:
+    - id: setting
+      dimension: Setting
+      values:
+        bham: "Four fictional NHS outpatient clinics."
+        dxb: "Four fictional private hospitals in Dubai."
+    - id: problem
+      dimension: Operating problem
+      values:
+        bham: "Staff time, queue coordination and safe escalation."
+        dxb: "Multilingual intake, access, payer authorisation and safe escalation."
+    - id: funding
+      dimension: Funding assumption
+      values:
+        bham: "A fixed annual contract for this scenario; not a generalisation about NHS payment arrangements."
+        dxb: "An assumed insurer and cash pay mix; actual contracts and coverage determine revenue."
+    - id: governance
+      dimension: Governance evidence
+      values:
+        bham: "MHRA classification depends on intended purpose; DTAC supports procurement assessment; DCB0129 and DCB0160 address clinical risk management."
+        dxb: "Assess applicable UAE health information requirements, DHA policy and the provider's jurisdiction. DIFC rules are not automatically the default."
+    - id: task
+      dimension: Comparison task
+      values:
+        bham: "Explain how governance and the assumed funding arrangement change implementation."
+        dxb: "Explain how language, payer mix and applicable governance change implementation."
+  strategies:
+    - id: s1
+      label: "Strategy 1: administrative self service"
+      description: "Booking and administrative intake only, with explicit boundaries; any clinical recommendation would require separate assessment."
+    - id: s2
+      label: "Strategy 2: AI supported intake with escalation"
+      description: "The assistant gathers intake information and routes patients, with defined human clinical escalation, responsibilities and safety evidence."
+  badges:
+    - id: further_evidence
+      label: Further evidence required
+    - id: admin_scope
+      label: Administrative scope only
+    - id: controlled_pilot
+      label: Eligible for controlled pilot, subject to approvals
+  formula: "Monthly cost = platform fee + review volume x minutes per review x loaded hourly rate / 60 + assurance overhead"
+  analysis_max_chars: 1500
+
+assessment:
+  scoring_version: "twn-1.0"
+  key:
+    s1: { bham: admin_scope, dxb: admin_scope }
+    s2: { bham: controlled_pilot, dxb: further_evidence }
+  rationale:
+    s1:
+      bham: "Bounded administrative self service sits outside clinical assessment if its intended purpose is kept administrative."
+      dxb: "The same boundary applies; private provision does not remove safety or data duties."
+    s2:
+      bham: "MHRA intended purpose, DTAC and DCB0129 and DCB0160 provide a recognisable route to a controlled pilot, subject to approvals."
+      dxb: "The applicable regime (DHA policy, provider jurisdiction, health information law) and safety evidence for multilingual clinical escalation must first be established."
+  points_per_prediction: 10
+  manual_max: 60
+  feedback_release: after_marking
+
+faculty_notes:
+  - "The badge key is a SmartCase editorial judgment for teaching, not a regulatory determination. Accept well argued alternatives through moderation, especially for Strategy 2 in Dubai."
+  - "Do not award credit for treating human involvement alone as proof of safety or compliance."
+  - "Mark the analysis out of 60: institutional comparison (30), use of the cost formula with explicit inputs and sensitivity (20), identification of missing evidence (10)."
+
+access_policy:
+  licence_required: true

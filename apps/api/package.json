@@ -1,0 +1,33 @@
+{
+  "name": "@smartcase/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "migrate": "tsx src/migrate.ts",
+    "seed": "tsx src/seed.ts",
+    "demo:reset": "tsx src/reset-demo.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fastify/aws-lambda": "^5.1.4",
+    "@fastify/formbody": "^8.0.2",
+    "@fastify/static": "^8.0.3",
+    "@smartcase/core": "workspace:*",
+    "fastify": "^5.2.0",
+    "jose": "^5.9.6",
+    "pg": "^8.13.1",
+    "tsx": "^4.19.2",
+    "yaml": "^2.6.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

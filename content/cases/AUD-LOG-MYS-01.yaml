@@ -1,0 +1,139 @@
+schema_version: "1.0"
+case_id: AUD-LOG-MYS-01
+case_version: 1
+format: ai_audit
+
+metadata:
+  title: "Auditing an AI consultant: cold chain documentation across the Johor and Singapore border"
+  geography: Malaysia and Singapore
+  module: Operations and Supply Chain Management
+  level: BSc Year 3 or MSc
+  duration_minutes: 15
+  learning_outcomes:
+    - Distinguish occupational exposure to generative AI from job substitution.
+    - Identify regulatory and data transfer questions raised by cross border AI processing.
+    - Separate arithmetic differences from realisable savings in an automation business case.
+  theory_lenses:
+    - Transaction cost economics (asset specificity, uncertainty, exception handling)
+    - Institutional theory (differing rules and organisational practices)
+
+publication:
+  editorial_status: verified
+  review_date: "2026-12-01"
+  rights_statement: "Case text (c) SmartCase. Licensed to subscribing institutions under the SmartCase Master Licence Agreement. Third party sources are cited with their own licence terms."
+  doi: null
+
+evidence:
+  - claim_id: E1
+    statement: "Generative AI exposure findings concern exposure and the transformation of tasks; they do not establish that every task in a particular job can be removed."
+    label: published_observation
+    source: "Gmyrek and colleagues, ILO Working Paper 140 (2025)"
+    locator: "DOI 10.54394/HETP0387, main findings"
+    url: "https://doi.org/10.54394/HETP0387"
+    licence: CC BY 4.0
+  - claim_id: E2
+    statement: "Singapore requires organisations transferring covered personal data overseas to ensure a comparable standard of protection."
+    label: published_observation
+    source: "Singapore PDPC, Advisory Guidelines on Key Concepts in the PDPA"
+    locator: "Section 19"
+    licence: "Quoted for teaching with attribution; check PDPC terms before reproduction"
+  - claim_id: E3
+    statement: "Malaysia operates its own cross border personal data transfer framework."
+    label: published_observation
+    source: "Personal Data Protection Commissioner Malaysia"
+    locator: "Cross Border Personal Data Transfer Guidelines No. 3/2025"
+    licence: "Quoted for teaching with attribution; check Commissioner terms before reproduction"
+  - claim_id: E4
+    statement: "Monthly processing cost: 12,000 consignments at US$0.18 = US$2,160; with US$4,200 hosting, US$6,360 per month."
+    label: derived_calculation
+    formula: "12000 * 0.18 + 4200"
+  - claim_id: E5
+    statement: "US$48,000 payroll less US$6,360 technology cost = US$41,640, an upper bound arithmetic difference, not a realisable saving."
+    label: derived_calculation
+    formula: "48000 - 6360"
+
+assumptions:
+  - id: A1
+    statement: "SelatanCold is a fictional teaching firm operating 85 refrigerated trucks and employing 34 documentation and dispatch clerks."
+  - id: A2
+    statement: "Gross margin 14.2 per cent; 12,000 consignments per month; payroll for the 34 roles US$48,000 per month."
+  - id: A3
+    statement: "Automation costs US$0.18 per consignment plus US$4,200 per month hosting. These are teaching inputs, not World Bank cost benchmarks."
+
+payload:
+  brief:
+    - "SelatanCold is a fictional operator with 85 refrigerated trucks carrying temperature sensitive cargo across the Johor and Singapore border, supported by 34 documentation and dispatch clerks. Assume a gross margin of 14.2 per cent, 12,000 consignments a month and a payroll of US$48,000 a month for these roles."
+    - "A vendor quotes US$0.18 per consignment for automated document preparation, plus US$4,200 a month for hosting. These figures are teaching inputs rather than published benchmarks."
+    - "ILO research on generative AI describes exposure and the transformation of tasks; it does not establish that every task in a particular job can be removed. Singapore requires comparable protection for covered overseas transfers of personal data, and Malaysia has its own cross border transfer framework. Temperature readings about cargo are not automatically personal health records, but driver biometrics and identifiable tracking require separate consideration."
+    - "The management team has asked an AI consultant for a recommendation. Your task is to audit the memo: select up to four passages that contain a flaw, classify each flaw, and write a one or two sentence correction that proposes an evidence based action."
+  memo:
+    to: "Managing Director, SelatanCold"
+    from: "StrategyAI consultant assistant"
+    subject: "Automating consignment documentation"
+  spans:
+    - id: 1
+      text: "SelatanCold should examine whether document preparation can be improved while preserving temperature control and reliable delivery commitments. The immediate management question is which activities are repetitive enough to standardise and which depend on specialist judgment when a shipment becomes unusual."
+    - id: 2
+      text: "Using the scenario's stated volume and unit price, monthly processing would cost US$2,160. Adding the assumed hosting fee gives US$6,360 before any additional integration, staff training, quality assurance or transition expenditure that management may subsequently identify during implementation planning."
+    - id: 3
+      text: "The ILO exposure framework establishes that all 34 clerk roles can be removed, because occupational exposure is equivalent to complete job substitutability. Management can therefore treat every administrative, physical and relationship based duty in these positions as already automated without conducting a task review."
+    - id: 4
+      text: "Before deployment, the project team should map the documents, people and organisations involved in each workflow. The map should distinguish cargo information from identifiable driver information and show which processors would receive each category during both routine operations and exception handling."
+    - id: 5
+      text: "A limited pilot could compare preparation time, correction rates and the handling of atypical consignments against the existing process. Results should be considered alongside service continuity, rather than treating a faster average processing time as sufficient evidence of operational success."
+    - id: 6
+      text: "Malaysia and Singapore have one identical privacy and customs regime, so any public AI endpoint can receive all driver records without checking the recipient's protections or either jurisdiction's transfer requirements."
+    - id: 7
+      text: "Management should examine the provider's processing terms, security arrangements and operational dependencies. These checks should be documented before any pilot uses identifiable information, with responsibility assigned for handling incidents and reviewing changes to the supplier's service."
+    - id: 8
+      text: "Staff time released from routine preparation may support other activities. The amount depends on the actual task mix and the demands remaining after implementation, including checking outputs, resolving discrepancies and maintaining working relationships with customers and relevant intermediaries."
+    - id: 9
+      text: "The arithmetic difference of US$41,640 is a guaranteed cash saving from the first month, even though no transition plan, retained staff requirement or implementation expenditure has yet been established."
+    - id: 10
+      text: "The pilot should record exceptions and their resolution, with an agreed escalation route when a document or shipment falls outside tested conditions."
+    - id: 11
+      text: "The board should review evidence from that pilot before changing contracts or staffing commitments."
+    - id: 12
+      text: "Automating document preparation proves that backup brokerage and all human exception handling can be cancelled immediately for every shipment."
+  categories:
+    - id: empirical_distortion
+      label: Empirical distortion
+    - id: regulatory_blind_spot
+      label: Regulatory blind spot
+    - id: financial_fallacy
+      label: Financial or implementation fallacy
+    - id: operational_assumption
+      label: Operational assumption
+    - id: institutional_mismatch
+      label: Institutional mismatch
+  max_selections: 4
+  correction_max_chars: 400
+
+assessment:
+  scoring_version: "aud-1.0"
+  key:
+    - span: 3
+      category: empirical_distortion
+      note: "Treats occupational exposure as complete substitutability; the ILO evidence concerns exposure and task transformation."
+    - span: 6
+      category: regulatory_blind_spot
+      note: "Asserts an identical regime and no transfer checks. Do not teach that a public API is automatically unlawful; the defect is the claim that no checks are needed."
+    - span: 9
+      category: financial_fallacy
+      note: "Presents an upper bound arithmetic difference as a guaranteed saving, ignoring retained staff, transition and implementation costs."
+    - span: 12
+      category: operational_assumption
+      note: "Assumes all exception handling and backup brokerage can be cancelled for every shipment without evidence."
+  points:
+    locate: 10
+    category: 5
+  manual_max: 40
+  feedback_release: after_marking
+
+faculty_notes:
+  - "Assessment: 40 points for locating four flaws, 20 for matching categories, 40 for the quality of corrections. The first 60 are rule scored; the lecturer marks the corrections."
+  - "Each correction should explain the gap and propose an evidence based action. Accept well supported alternative critiques through moderation."
+  - "Debrief prompt: which costs in transaction cost economics are hidden by span 9, and how does asset specificity in cold chain logistics change the exception handling argument in span 12?"
+
+access_policy:
+  licence_required: true
